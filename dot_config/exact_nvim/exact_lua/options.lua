@@ -13,9 +13,25 @@ vim.o.cmdheight = 0
 vim.o.showmode = false
 vim.o.laststatus = 3
 
-vim.schedule(function()
-  vim.o.clipboard = 'unnamedplus'
-end)
+if vim.fn.has 'android' == 1 then
+  -- Termux: reading the Android clipboard takes ~0.7 s, so `p` must not do it.
+  -- Yanks are still copied to Android; <leader>p pastes from it.
+  vim.api.nvim_create_autocmd('TextYankPost', {
+    desc = 'Copy yanks to the Android clipboard',
+    group = vim.api.nvim_create_augroup('android-clipboard', { clear = true }),
+    callback = function()
+      local event = vim.v.event
+      if event.operator == 'y' and event.regname == '' then
+        vim.fn.setreg('+', event.regcontents, event.regtype)
+      end
+    end,
+  })
+  vim.keymap.set({ 'n', 'x' }, '<leader>p', '"+p', { desc = 'Paste from Android' })
+else
+  vim.schedule(function()
+    vim.o.clipboard = 'unnamedplus'
+  end)
+end
 
 vim.o.breakindent = true
 vim.o.undofile = true

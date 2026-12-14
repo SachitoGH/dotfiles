@@ -50,7 +50,7 @@ Cursors on a pattern: `:g/pattern/normal! nQ`. On quickfix items: `:cdo normal! 
 | `<C-n>/<C-p>` | Next/previous item (docs show next to it) |
 | `<C-y>` | Accept (expands snippets, adds imports) |
 | `<C-e>` | Dismiss |
-| `<C-Space>` | Ask the LSP for completions |
+| `<C-Space>` | Ask the LSP for completions (press twice in tmux, where it's the prefix) |
 | `<Tab>/<S-Tab>` | Next/previous snippet field |
 | `<C-x><C-f>` | Complete a file path (also automatic after `/`) |
 | `<C-s>` | Signature help |
@@ -115,6 +115,14 @@ In the command line, matches show while typing a `:` command: `<Tab>` selects,
 | `d` | LSP: Show diagnostics |
 | `f` | Format buffer, or the selection in visual mode |
 | `ap/aP` | Swap with next/prev parameter |
+
+### Phone only (Termux)
+
+| Key | Action |
+|-----|--------|
+| `y` | Also copies to the Android clipboard |
+| `p` | Pastes the last yank/delete from Neovim, not from Android |
+| `<leader>p` | Paste from Android (takes about a second) |
 
 ### LSP (`gr` prefix)
 
