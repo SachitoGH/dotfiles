@@ -13,14 +13,14 @@ require 'later'(function()
 
       local function map(mode, l, r, opts)
         opts = opts or {}
-        opts.buffer = bufnr
+        opts.buf = bufnr
         vim.keymap.set(mode, l, r, opts)
       end
 
       -- Navigation
       map('n', ']g', function()
         if vim.wo.diff then
-          vim.cmd.normal { ']g', bang = true }
+          vim.cmd.normal { ']c', bang = true }
         else
           gitsigns.nav_hunk 'next'
         end
@@ -28,7 +28,7 @@ require 'later'(function()
 
       map('n', '[g', function()
         if vim.wo.diff then
-          vim.cmd.normal { '[g', bang = true }
+          vim.cmd.normal { '[c', bang = true }
         else
           gitsigns.nav_hunk 'prev'
         end
@@ -43,10 +43,9 @@ require 'later'(function()
       end, { desc = 'Git: Reset hunk' })
 
       -- Actions (normal)
-      map('n', '<leader>hs', gitsigns.stage_hunk, { desc = 'Git: Stage hunk' })
+      map('n', '<leader>hs', gitsigns.stage_hunk, { desc = 'Git: Stage/unstage hunk' })
       map('n', '<leader>hr', gitsigns.reset_hunk, { desc = 'Git: Reset hunk' })
       map('n', '<leader>hS', gitsigns.stage_buffer, { desc = 'Git: Stage buffer' })
-      map('n', '<leader>hu', gitsigns.undo_stage_hunk, { desc = 'Git: Undo staged hunk' })
       map('n', '<leader>hR', gitsigns.reset_buffer, { desc = 'Git: Reset buffer' })
       map('n', '<leader>hp', gitsigns.preview_hunk, { desc = 'Git: Preview hunk' })
       map('n', '<leader>hb', gitsigns.blame_line, { desc = 'Git: Blame line' })

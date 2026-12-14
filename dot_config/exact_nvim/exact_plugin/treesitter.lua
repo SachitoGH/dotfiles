@@ -19,13 +19,16 @@ require 'later'(function()
   end
 end)
 
--- nvim-treesitter supplies parsers and queries; highlighting is enabled by
--- Neovim itself for every configured language.
+-- nvim-treesitter supplies parsers and queries; highlighting and folding
+-- are done by Neovim itself for every configured language.
 vim.api.nvim_create_autocmd('FileType', {
   callback = function(event)
     local lang = vim.treesitter.language.get_lang(vim.bo[event.buf].filetype)
     if lang and vim.list_contains(desired_parsers, lang) then
-      pcall(vim.treesitter.start, event.buf, lang)
+      if pcall(vim.treesitter.start, event.buf, lang) then
+        vim.wo[0][0].foldmethod = 'expr'
+        vim.wo[0][0].foldexpr = vim.treesitter.foldexpr
+      end
     end
   end,
 })

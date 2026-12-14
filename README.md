@@ -4,7 +4,7 @@ Small, cross-platform terminal setup managed with
 [chezmoi](https://www.chezmoi.io/).
 
 - **Shell:** zsh, zinit (turbo-loaded plugins), Powerlevel10k, fzf, and fzf-tab
-- **Editor:** Neovim using native `vim.pack`, LSP, blink.cmp, Treesitter,
+- **Editor:** Neovim 0.13+ using native `vim.pack`, LSP, completion, Treesitter,
   fzf-lua, Oil, mini.nvim, and gitsigns
 - **Terminal:** tmux, TPM, vim-tmux-navigator, and portable clipboard support
 - **Platforms:** Ubuntu, WSL, macOS, and Termux

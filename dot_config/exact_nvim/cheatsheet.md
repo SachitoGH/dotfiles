@@ -1,29 +1,62 @@
-# Neovim 0.12 Config Reference
+# Neovim 0.13 Config Reference
 
 ## Plugins
 
 | Plugin | Purpose |
 |--------|---------|
 | nightfox.nvim | Carbonfox colorscheme |
-| blink.cmp | Completion (LSP, snippets, path, buffer) |
 | conform.nvim | Code formatting (manual, `<leader>f`) |
 | fzf-lua | Fuzzy finder (files, grep, LSP, buffers) |
 | gitsigns.nvim | Git gutter signs, hunk actions, blame |
-| lazydev.nvim | Neovim Lua API completions |
 | nvim-lspconfig | LSP server config defaults |
-| mason.nvim + mason-lspconfig | Auto-install LSP servers |
+| mason.nvim | Auto-install LSP servers |
 | mini.nvim | ai, surround, move, pairs, hipatterns, statusline, icons |
-| oil.nvim | Floating file explorer |
+| oil.nvim | Floating file explorer (the built-in one is read-only) |
 | vim-tmux-navigator | Seamless tmux/vim pane navigation |
-| nvim-treesitter | Parser installer (highlight/indent are built-in) |
+| nvim-treesitter | Parser installer (highlight/folds are built-in) |
 | nvim-treesitter-textobjects | Textobject move/swap |
-| nvim-ts-autotag | Auto-close/rename HTML/JSX tags |
+| nvim-ts-autotag | Auto-close HTML/JSX tags |
+
+Built-in, no plugin needed: completion, LSP client, plugin manager, undo tree,
+multicursor, commenting, snippets, tag pair renaming, file change detection.
 
 LSP servers: clangd, pyright, html, cssls, lua_ls, ts_ls
 
 Formatters (manual): clang-format, Prettier, Stylua
 
 ## Keybindings
+
+### Multicursor (built-in)
+
+| Key | Action |
+|-----|--------|
+| `Q` | Add/remove a cursor here |
+| `Q` (visual) | Cursor on each selected line |
+| `<C-LeftMouse>` | Add/remove a cursor with the mouse |
+| `zq{motion}` | Cursor at every target: `zq*` word under cursor, `zqw` every word |
+| `q=` | Toggle follow mode: motions move all cursors |
+| `]C/[C` | Next/previous cursor |
+| `g<C-a>` | Insert 1, 2, 3… at the cursors |
+| `<Esc>` | Clear cursors (and search highlight) |
+| `gQ` | Bring the last cursors back |
+
+Rename a word without LSP: `zq*`, `ciw`, type, `<Esc>`.
+Cursors on a pattern: `:g/pattern/normal! nQ`. On quickfix items: `:cdo normal! Q`.
+
+### Completion (insert mode, built-in)
+
+| Key | Action |
+|-----|--------|
+| `<C-n>/<C-p>` | Next/previous item (docs show next to it) |
+| `<C-y>` | Accept (expands snippets, adds imports) |
+| `<C-e>` | Dismiss |
+| `<C-Space>` | Ask the LSP for completions |
+| `<Tab>/<S-Tab>` | Next/previous snippet field |
+| `<C-x><C-f>` | Complete a file path (also automatic after `/`) |
+| `<C-s>` | Signature help |
+
+In the command line, matches show while typing a `:` command: `<Tab>` selects,
+`<Up>/<Down>` still walk the history.
 
 ### Navigation (`<C->`)
 
@@ -57,9 +90,8 @@ Formatters (manual): clang-format, Prettier, Stylua
 
 | Key | Action |
 |-----|--------|
-| `hs/hr` | Stage/reset hunk |
+| `hs/hr` | Stage/reset hunk (`hs` on a staged hunk unstages it) |
 | `hS/hR` | Stage/reset buffer |
-| `hu` | Undo staged hunk |
 | `hp` | Preview hunk |
 | `hb` | Blame line |
 | `hd/hD` | Diff against index/last commit |
@@ -72,6 +104,7 @@ Formatters (manual): clang-format, Prettier, Stylua
 | `tb` | Git: Toggle blame line |
 | `tD` | Git: Toggle deleted lines |
 | `tv` | LSP: Toggle virtual text |
+| `th` | LSP: Toggle inlay hints |
 
 ### Misc (`<leader>`)
 
@@ -80,7 +113,7 @@ Formatters (manual): clang-format, Prettier, Stylua
 | `o` | Toggle file explorer |
 | `u` | Toggle undo tree |
 | `d` | LSP: Show diagnostics |
-| `f` | Format buffer |
+| `f` | Format buffer, or the selection in visual mode |
 | `ap/aP` | Swap with next/prev parameter |
 
 ### LSP (`gr` prefix)
@@ -98,7 +131,7 @@ Formatters (manual): clang-format, Prettier, Stylua
 | `gO` | Document symbols |
 | `gW` | Workspace symbols |
 | `K` | Hover (built-in) |
-| `<C-S>` | Signature help, insert mode |
+| `gx` | Open link under cursor |
 
 ### Code Jump (`<leader>j`)
 
@@ -126,12 +159,52 @@ Lowercase jumps forward; uppercase jumps backward.
 | Key | Action |
 |-----|--------|
 | `H/J/K/L` | Move selection |
+| `an/in` | Grow/shrink selection by syntax node |
+| `]n/[n` | Select next/previous syntax node |
+| `]N/[N` | Extend selection to the next/previous node |
+
+### Textobjects (after `d`, `c`, `y`, `v`…)
+
+| Key | Action |
+|-----|--------|
+| `af/if` | Function |
+| `ac/ic` | Class |
+| `ap/ip` | Parameter |
+| `ad/id` | Conditional |
+| `ao/io` | Loop |
+| `aa/ia` | Assignment |
+| `al` / `il` | Whole buffer / current line without indent |
+| `aN/iN`, `aL/iL` + object | Same, for the next/last one |
+
+### Folds (treesitter, open by default)
+
+| Key | Action |
+|-----|--------|
+| `za` | Toggle fold |
+| `zM/zR` | Close/open all |
+
+### Misc built-ins
+
+| Key | Action |
+|-----|--------|
+| `ZR` | Restart Neovim and restore the session |
+| `z=` | Spelling suggestions, in the fuzzy picker |
+| `gcc`, `gc{motion}` | Toggle comment |
+| `]<Space>/[<Space>` | Add an empty line below/above |
+| `g<` | Show the last messages again |
 
 ### Commands
 
 | Command | Action |
 |---------|--------|
 | `:Format` | Format buffer/selection (conform) |
+| `:packupdate` | Update plugins: review, then `:w` to apply or `:q` to cancel |
+| `:packdel ++all` | Delete plugins no longer in the config |
 | `:LspInfo` | LSP health check |
 | `:lsp restart` | Restart LSP servers |
 | `:Mason` | Manage LSP server installations |
+| `:restart` | Restart and restore the session (`:restart!` starts clean) |
+| `:detach` / `:connect` | Leave Neovim running / reconnect (also `ssh://host`) |
+| `:bcd {dir}` | Set the directory for this buffer only |
+| `:packadd nvim.difftool` | Then `:DiffTool {a} {b}` compares files or directories |
+| `:log` | Open Neovim's log files |

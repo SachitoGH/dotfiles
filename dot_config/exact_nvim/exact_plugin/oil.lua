@@ -5,9 +5,6 @@ require('oil').setup {
     show_hidden = true,
     natural_order = 'fast',
   },
-  float = {
-    border = 'rounded',
-  },
 }
 
 local function toggle_oil(dir)

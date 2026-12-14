@@ -26,14 +26,4 @@ vim.keymap.set('n', '<leader>f', function()
   require('conform').format { async = true, lsp_format = 'fallback' }
 end, { desc = 'Format buffer' })
 
-vim.keymap.set('x', '<leader>f', function()
-  local first = vim.fn.line "'<"
-  local last = vim.fn.line "'>"
-  local end_line = vim.api.nvim_buf_get_lines(0, last - 1, last, true)[1]
-
-  require('conform').format {
-    async = true,
-    lsp_format = 'fallback',
-    range = { start = { first, 0 }, ['end'] = { last, #end_line } },
-  }
-end, { desc = 'Format selection' })
+vim.keymap.set('x', '<leader>f', ':Format<CR>', { silent = true, desc = 'Format selection' })

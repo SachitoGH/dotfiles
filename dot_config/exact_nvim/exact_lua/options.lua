@@ -8,22 +8,8 @@ vim.o.number = true
 vim.o.relativenumber = true
 vim.o.mouse = 'a'
 
--- Hide command line, auto-show when recording macros
+-- No command line until it's needed; macro recording is shown in the statusline (plugin/mini.lua)
 vim.o.cmdheight = 0
-local macro_group = vim.api.nvim_create_augroup('MacroCmdHeight', { clear = true })
-vim.api.nvim_create_autocmd('RecordingEnter', {
-  group = macro_group,
-  callback = function()
-    vim.opt.cmdheight = 1
-  end,
-})
-vim.api.nvim_create_autocmd('RecordingLeave', {
-  group = macro_group,
-  callback = function()
-    vim.opt.cmdheight = 0
-  end,
-})
-
 vim.o.showmode = false
 vim.o.laststatus = 3
 
@@ -45,41 +31,37 @@ vim.o.splitright = true
 vim.o.splitbelow = true
 
 vim.o.list = true
-vim.opt.listchars = { tab = '  ', trail = '·', nbsp = '␣' }
+vim.o.listchars = { tab = '  ', trail = '·', nbsp = '␣' }
 
-vim.opt.tabstop = 4
-vim.opt.shiftwidth = 4
-vim.opt.softtabstop = 0
-vim.opt.expandtab = true -- Indent with spaces, so no hidden tab characters get inserted
+vim.o.tabstop = 4
+vim.o.shiftwidth = 4
+vim.o.softtabstop = 0
+vim.o.expandtab = true -- Indent with spaces, so no hidden tab characters get inserted
 
 vim.o.inccommand = 'split'
 vim.o.cursorline = true
 vim.o.scrolloff = 10
+vim.o.scrolloffpad = 1 -- Keep the scrolloff margin at the end of the file too
 vim.o.confirm = true
-vim.o.pumborder = 'single'
+vim.o.winborder = 'rounded'
+vim.o.pumborder = 'rounded'
+
+-- Folds come from treesitter (plugin/treesitter.lua) and start open.
+vim.o.foldlevelstart = 99
+vim.o.foldtext = '' -- Show the first line with its normal highlighting
 
 -- Deliberate experimental exception: failure must never block startup.
 -- ui2 removes "Press Enter" prompts and highlights the command line.
 pcall(function()
-  require('vim._core.ui2').enable {}
+  -- With cmdheight = 0, messages go to a small window that closes by itself
+  -- instead of covering the statusline.
+  require('vim._core.ui2').enable { msg = { targets = 'msg' } }
 end)
 
--- WSL clipboard
+-- Named explicitly because WSLg sets WAYLAND_DISPLAY, which could make
+-- autodetection pick a Wayland tool instead.
 if vim.fn.has 'wsl' == 1 then
-  vim.g.clipboard = {
-    name = 'win32yank-wsl',
-    copy = {
-      ['+'] = 'win32yank.exe -i --crlf',
-      ['*'] = 'win32yank.exe -i --crlf',
-    },
-    paste = {
-      ['+'] = 'win32yank.exe -o --lf',
-      ['*'] = 'win32yank.exe -o --lf',
-    },
-    cache_enabled = true,
-  }
+  vim.g.clipboard = 'win32yank'
 end
 
-vim.opt.fillchars = {
-  diff = '╱',
-}
+vim.o.fillchars = { diff = '╱', fold = ' ' }
